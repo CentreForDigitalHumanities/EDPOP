@@ -76,7 +76,7 @@ export var FieldValueView = View.extend(/**
             hasCurrentText = (currentText != null),
             hasImage = (
                 attributes.iiifManifest || attributes.previewUrl ||
-                attributes.imageUrl
+                attributes.url
             ),
             payload = _.extend({}, attributes, {
                 fieldInfo,

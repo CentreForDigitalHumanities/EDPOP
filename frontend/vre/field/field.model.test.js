@@ -671,7 +671,7 @@ describe('presentableContents', function() {
                     authorityRecord: authorityUrl,
                     iiifManifest: manifestUrl,
                     previewUrl: previewUrl,
-                    imageUrl: imageUrl,
+                    url: imageUrl,
                 });
                 return anno;
             }
@@ -681,7 +681,7 @@ describe('presentableContents', function() {
                 assert(entry.get('authorityRecord') === authorityUrl);
                 assert(entry.get('iiifManifest') === manifestUrl);
                 assert(entry.get('previewUrl') === previewUrl);
-                assert(entry.get('imageUrl') === imageUrl);
+                assert(entry.get('url') === imageUrl);
             }
 
             function assertNotLinked(entry) {
@@ -689,7 +689,7 @@ describe('presentableContents', function() {
                 assert(!entry.has('authorityRecord'));
                 assert(!entry.has('iiifManifest'));
                 assert(!entry.has('previewUrl'));
-                assert(!entry.has('imageUrl'));
+                assert(!entry.has('url'));
             }
 
             describe('original value entries', () => {
