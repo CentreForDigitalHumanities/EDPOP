@@ -10,9 +10,9 @@
             <p class="card-text"><a href="{{.}}" target="_blank">Get IIIF manifest</a></p>
             <p><a href="/mirador?manifest={{encodedManifestUrl}}" target="_blank">Show in Mirador</a></p>
         {{/iiifManifest}}
-        {{#imageUrl}}
+        {{#url}}
             <p class="card-text"><a href="{{.}}" target="_blank">Show digitization</a></p>
-        {{/imageUrl}}
+        {{/url}}
         {{#empty}}
             <p class="card-text">No digitization available</p>
         {{/empty}}

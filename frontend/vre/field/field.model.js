@@ -239,7 +239,7 @@ export const fieldEntryTag = _.chain(fieldEntryTypeOrder)
  * @property {string} [previewurl] - URL of a preview image for a digitization.
  * Sourced from the original value if uncorrected, from the correction or the
  * addition otherwise.
- * @property {string} [imageUrl] - URL of a full-scale image for a digitization.
+ * @property {string} [url] - URL of a full-scale image for a digitization.
  * Sourced from the original value if uncorrected, from the correction or the
  * addition otherwise.
  * @property {boolean} [isFirst] - `true` if the model appears first in its
@@ -280,7 +280,7 @@ function wrapUncorrected(original) {
         summaryText = value['edpoprec:summaryText'],
         iiifManifest = value['edpoprec:iiifManifest'],
         previewUrl = value['edpoprec:previewUrl'],
-        imageUrl = value['edpoprec:url'];
+        url = value['edpoprec:url'];
     return {
         id: originalText,
         uncorrected: true,
@@ -290,7 +290,7 @@ function wrapUncorrected(original) {
         authorityRecord,
         iiifManifest,
         previewUrl,
-        imageUrl,
+        url,
     };
 }
 
@@ -300,7 +300,7 @@ function wrapUncorrected(original) {
  * @type {string[]}
  */
 export
-var linkAttributes = 'authorityRecord iiifManifest previewUrl imageUrl'.split(' ');
+var linkAttributes = 'authorityRecord iiifManifest previewUrl url'.split(' ');
 
 /**
  * Create an object that contains the {@link linkAttributes} from an edit as

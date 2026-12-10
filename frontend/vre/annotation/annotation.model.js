@@ -68,7 +68,7 @@ export var Annotation = JsonLdModel.extend({
         'authorityRecord',
         'iiifManifest',
         'previewUrl',
-        'imageUrl',
+        'url',
         'oa:hasSource',
         'edpopcol:field',
         'edpopcol:originalText',
@@ -95,7 +95,7 @@ export var Annotation = JsonLdModel.extend({
                 flat.authorityRecord = authority && authority['@id'];
                 flat.iiifManifest = body['edpoprec:iiifManifest'];
                 flat.previewUrl = body['edpoprec:previewUrl'];
-                flat.imageUrl = body['edpoprec:url'];
+                flat.url = body['edpoprec:url'];
             }
         }
         if (flat.tagURL === 'edpopcol:incorrectFieldValue') {
@@ -126,8 +126,8 @@ export var Annotation = JsonLdModel.extend({
             flatAuthority = jsonld.authorityRecord,
             flatIIIF = jsonld.iiifManifest,
             flatPreview = jsonld.previewUrl,
-            flatImage = jsonld.imageUrl,
-            bodyNested = flatAuthority || flatIIIF || flatPreview || flatImage,
+            flatUrl = jsonld.url,
+            bodyNested = flatAuthority || flatIIIF || flatPreview || flatUrl,
             body = {},
             authority = {},
             target = jsonld['oa:hasTarget'] || {},
@@ -148,7 +148,7 @@ export var Annotation = JsonLdModel.extend({
         }
         if (flatIIIF) body['edpoprec:iiifManifest'] = flatIIIF;
         if (flatPreview) body['edpoprec:previewUrl'] = flatPreview;
-        if (flatImage) body['edpoprec:url'] = flatImage;
+        if (flatUrl) body['edpoprec:url'] = flatUrl;
         if (bodyNested) jsonld['oa:hasBody'] = body;
         if (marksDeletion) flatTagURL = 'edpopcol:incorrectFieldValue';
         if (flatTagURL) jsonld['oa:hasBody'] = {'@id': flatTagURL};
