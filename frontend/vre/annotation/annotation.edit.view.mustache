@@ -1,25 +1,77 @@
 <form class="mt-2">
+    <div class="form-floating">
+        <textarea
+            type=text
+            name=text
+            placeholder="{{#edpoprec:digitization
+                }}Photograph of the front of the cover{{/edpoprec:digitization
+                }}{{^edpoprec:digitization}}{{#oa:editing
+                }}Field value{{/oa:editing}}{{#oa:commenting
+                }}Comment, comment, ...{{/oa:commenting
+                }}{{/edpoprec:digitization}}"
+            class="form-control"
+            id=anno-text-{{cid}}
+            required
+        >{{text}}</textarea>
+        <label for=anno-text-{{cid}}>
+        {{#oa:commenting}}
+            Comment
+        {{/oa:commenting}}
+        {{#oa:editing}}
+            Text (required)
+        {{/oa:editing}}
+        </label>
+    </div>
     {{#oa:editing}}
-    <select name=subfield class="form-select edpop-select-subfield">
-        <option value=text selected>text</option>
         {{^edpoprec:digitization}}
-        <option value=authorityRecord>authority</option>
+    <div class="form-floating">
+         <input
+            type=url
+            name=authorityRecord
+            placeholder="https://site.example/biographic-record"
+            value="{{&authorityRecord}}"
+            class="form-control"
+            id=anno-authority-{{cid}}
+         >
+         <label for=anno-authority-{{cid}}>Authority record</label>
+    </div>
         {{/edpoprec:digitization}}
         {{#edpoprec:digitization}}
-        <option value=iiifManifest>manifest</option>
-        <option value=url>URL</option>
-        <option value=previewUrl>thumbnail</option>
+    <div class="form-floating">
+         <input
+            type=url
+            name=iiifManifest
+            placeholder="https://site.example/iiif/manifest/id"
+            value="{{&iiifManifest}}"
+            class="form-control"
+            id=anno-iiif-{{cid}}
+         >
+         <label for=anno-iiif-{{cid}}>IIIF manifest</label>
+    </div>
+    <div class="form-floating">
+         <input
+            type=url
+            name=previewUrl
+            placeholder="https://site.example/image/preview.jpeg"
+            value="{{&previewUrl}}"
+            class="form-control"
+            id=anno-thumbnail-{{cid}}
+         >
+         <label for=anno-thumbnail-{{cid}}>Preview URL</label>
+    </div>
+    <div class="form-floating">
+         <input
+            type=url
+            name=url
+            placeholder="https://site.example/page/with/digitization"
+            value="{{&url}}"
+            class="form-control"
+            id=anno-url-{{cid}}
+         >
+         <label for=anno-url-{{cid}}>Digitization URL (non-IIIF)</label>
+    </div>
         {{/edpoprec:digitization}}
-    </select>
     {{/oa:editing}}
-    <textarea
-        type=text
-        name=value
-        class=form-control
-        title="{{#oa:commenting}}Comment{{/oa:commenting
-             }}{{#oa:editing}}Correction{{/oa:editing}}"
-        required
-    >{{currentText}}</textarea>
     <button type=submit class="btn btn-primary">Save</button>
     <button type=reset class="btn btn-default">Cancel</button>
     {{^oa:editing}}
