@@ -24,7 +24,7 @@ describe('AnnotationEditView', function() {
     it('renders with a textarea and some buttons', function() {
         var textarea = this.view.$('textarea');
         assert(textarea.length === 1);
-        assert(textarea[0].name === 'value');
+        assert(textarea[0].name === 'text');
         var buttons = this.view.$('button');
         assert(buttons.length === 3);
         assert(buttons[0].textContent === 'Save');

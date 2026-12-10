@@ -1,4 +1,5 @@
 import _ from 'lodash';
+import { $ } from 'backbone';
 
 import { View } from '../core/view.js';
 import annotationEditTemplate from './annotation.edit.view.mustache';
@@ -15,8 +16,7 @@ export var AnnotationEditView = View.extend({
         'submit': 'submit',
         'reset': 'reset',
         'keydown textarea': 'handleTextareaKeydown',
-        'change .edpop-select-subfield': 'switchSubfield',
-        'change textarea': 'updateSubfield',
+        'change textarea, input': 'updateSubfield',
     },
     initialize: function(options) {
         _.assign(this, _.pick(options, ['existing', 'defaultText']));
@@ -71,9 +71,7 @@ export var AnnotationEditView = View.extend({
             this.$('select').trigger('change');
         } else {
             var text = this.model.get('text') || this.defaultText;
-            var payload = _.assign({
-                currentText: text,
-            }, this.model.attributes);
+            var payload = _.assign(_.pick(this, 'cid'), this.model.attributes);
             payload[this.motivation] = true;
             payload[this.model.get('edpopcol:field')] = true;
             this.$el.html(this.template(payload));
@@ -104,10 +102,8 @@ export var AnnotationEditView = View.extend({
         event.preventDefault();
         if (this.motivation === 'oa:tagging') {
             this.model.set("tagURL", this.$('select').val());
-        } else if (this.motivation === 'oa:commenting') {
-            this.model.set("text", this.$('textarea').val());
         } else {
-            this.updateSubfield();
+            this.model.set("text", this.$('textarea').val());
         }
         this.trigger('save', this);
     },
@@ -136,16 +132,10 @@ export var AnnotationEditView = View.extend({
             this.reset(event);
         }
     },
-    switchSubfield: function() {
-        var textarea = this.$('textarea'),
-            fieldName = this.$('select').val();
-        textarea.val(this.model.get(fieldName))
-            .attr('required', fieldName === 'text')
-            .focus();
-    },
-    updateSubfield: function() {
-        var input = this.$('textarea').val(),
-            fieldName = this.$('select').val();
+    updateSubfield: function(event) {
+        var $elem = $(event.target),
+            input = $elem.val(),
+            fieldName = $elem.attr('name');
         if (input) {
             this.model.set(fieldName, input);
         } else {
