@@ -91,6 +91,7 @@ export const columnChooseMenu = function(){
 const defaultColumnFeatures = {
     visible: false,
     headerFilter: true,
+    headerFilterFunc: 'regex',
     headerContextMenu: columnChooseMenu,
 };
 
