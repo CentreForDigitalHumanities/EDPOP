@@ -1,4 +1,6 @@
 import _ from 'lodash';
+import { Collection } from 'backbone';
+
 import { FilteredCollection } from "../utils/filtered.collection";
 import { CompositeView } from '../core/view.js';
 import { vreChannel } from '../radio';
@@ -66,7 +68,8 @@ export var RecordDetailView = CompositeView.extend({
         }
         var contents = this.contents = presentableContents(model);
         this.mainDisplayField = model.mainDisplayField(contents);
-        var digitizations = contents.get('edpoprec:digitization').content;
+        var digitizationField = contents.get('edpoprec:digitization'),
+            digitizations = digitizationField ? digitizationField.content : new Collection;
         this.fieldsView = new RecordFieldsView({
             collection: contents,
         });
