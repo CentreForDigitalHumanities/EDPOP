@@ -71,7 +71,7 @@ export var Record = JsonLdModel.extend({
             model: this,
             type: this.get('@type'),
             fromCatalog: this.getCatalogName(),
-            hasAnnotations: this.annotations && !!this.annotations.length,
+            hasEdits: this.annotations && !!this.annotations.length,
             tags: recordAnno.tags,
             comments: recordAnno.comments,
             id: this.id,  // id is used for identification by Tabular by default

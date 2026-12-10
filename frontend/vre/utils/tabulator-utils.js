@@ -199,9 +199,9 @@ function getUniqueValues(cell) {
  */
 function getAdditionalColumns(type) {
     return [{
-        field: 'hasAnnotations',
+        field: 'hasEdits',
         title: "<i class='fa-regular fa-comment'></i>",
-        headerTooltip: "Has annotations",
+        headerTooltip: "Has edits",
         visible: type === 'collection',
         formatter: 'tickCross',
         formatterParams: {
@@ -209,7 +209,7 @@ function getAdditionalColumns(type) {
             crossElement: "",
         },
         width: 54,
-        tooltip: (e, cell) => cell.getValue() ? "Record has annotations" : "No annotations",
+        tooltip: (e, cell) => cell.getValue() ? "Record has edits" : "No edits",
         headerContextMenu: columnChooseMenu,
     }, {
         field: 'tags',
