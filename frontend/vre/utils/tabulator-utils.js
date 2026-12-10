@@ -221,6 +221,12 @@ function getAdditionalColumns(type) {
         visible: type === 'collection',
         headerContextMenu: columnChooseMenu,
     }, {
+        field: 'comments',
+        title: 'Comments',
+        visible: type === 'collection',
+        headerContextMenu: columnChooseMenu,
+        tooltip: (e, cell) => cell.getValue(),
+    }, {
         field: 'fromCatalog',
         title: 'From catalog',
         visible: type === 'collection',

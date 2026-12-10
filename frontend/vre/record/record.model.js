@@ -14,14 +14,21 @@ function get_fetch_url(record_uri) {
     return record_uri.replace('https://edpop.hum.uu.nl/', '/');
 }
 
-function getRecordTags(annotations) {
-    if (!annotations) return undefined;
-    return annotations.chain()
-    .filter((anno) => !anno.get('edpopcol:field') && anno.get('motivation') === 'oa:tagging')
-    // TODO: replace by _.invoke when switching to Underscore
-    .invokeMap('getDisplayText')
-    .join(', ')
-    .value();
+function getRecordTagsAndComments(annotations) {
+    if (!annotations) return {tags: undefined, comments: undefined};
+    var grouped = annotations.chain()
+        .filter((anno) => !anno.get('edpopcol:field'))
+        .groupBy(anno => anno.get('motivation')),
+        tags = grouped.get('oa:tagging')
+        // TODO: replace by _.invoke when switching to Underscore
+        .invokeMap('getDisplayText')
+        .join(', ')
+        .value(),
+        comments = grouped.get('oa:commenting')
+        .invokeMap('getDisplayText')
+        .join('<hr>')
+        .value();
+    return {tags, comments};
 }
 
 function displayText(fieldValue) {
@@ -59,12 +66,14 @@ export var Record = JsonLdModel.extend({
     },
     toTabularData: function() {
         const fields = new FlatFields(undefined, {record: this});
+        const recordAnno = getRecordTagsAndComments(this.annotations);
         const data = {
             model: this,
             type: this.get('@type'),
             fromCatalog: this.getCatalogName(),
             hasAnnotations: this.annotations && !!this.annotations.length,
-            tags: getRecordTags(this.annotations),
+            tags: recordAnno.tags,
+            comments: recordAnno.comments,
             id: this.id,  // id is used for identification by Tabular by default
         };
         fields.forEach((field) => {
