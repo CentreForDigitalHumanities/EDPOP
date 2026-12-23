@@ -91,6 +91,7 @@ export const columnChooseMenu = function(){
 const defaultColumnFeatures = {
     visible: false,
     headerFilter: true,
+    headerFilterFunc: 'regex',
     headerContextMenu: columnChooseMenu,
 };
 
@@ -199,9 +200,9 @@ function getUniqueValues(cell) {
  */
 function getAdditionalColumns(type) {
     return [{
-        field: 'hasAnnotations',
+        field: 'hasEdits',
         title: "<i class='fa-regular fa-comment'></i>",
-        headerTooltip: "Has annotations",
+        headerTooltip: "Has edits",
         visible: type === 'collection',
         formatter: 'tickCross',
         formatterParams: {
@@ -209,7 +210,7 @@ function getAdditionalColumns(type) {
             crossElement: "",
         },
         width: 54,
-        tooltip: (e, cell) => cell.getValue() ? "Record has annotations" : "No annotations",
+        tooltip: (e, cell) => cell.getValue() ? "Record has edits" : "No edits",
         headerContextMenu: columnChooseMenu,
     }, {
         field: 'tags',
@@ -220,6 +221,12 @@ function getAdditionalColumns(type) {
         },
         visible: type === 'collection',
         headerContextMenu: columnChooseMenu,
+    }, {
+        field: 'comments',
+        title: 'Comments',
+        visible: type === 'collection',
+        headerContextMenu: columnChooseMenu,
+        tooltip: (e, cell) => cell.getValue(),
     }, {
         field: 'fromCatalog',
         title: 'From catalog',
