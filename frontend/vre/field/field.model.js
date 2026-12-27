@@ -287,6 +287,7 @@ function wrapUncorrected(original) {
         order: fieldEntryTag.originalValue,
         original,
         originalText,
+        summaryText,
         authorityRecord,
         iiifManifest,
         previewUrl,
