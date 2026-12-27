@@ -727,6 +727,24 @@ describe('presentableContents', function() {
                 });
             });
 
+            it('keep each original digitization summary with its own link', () => {
+                const key = 'edpoprec:digitization';
+                const copies = ['Utrecht', 'Leiden'].map(city => ({
+                    '@id': bnode(),
+                    '@type': 'edpoprec:DigitizationField',
+                    'edpoprec:originalText': 'https://example.org/' + city,
+                    'edpoprec:url': 'https://example.org/' + city,
+                    'edpoprec:summaryText': 'Digital copy in ' + city,
+                }));
+                record.set(key, copies);
+                const entries = contents.get(key).content;
+                copies.forEach(copy => {
+                    const entry = entries.get(copy['edpoprec:originalText']);
+                    assert(entry.get('url') === copy['edpoprec:url']);
+                    assert(entry.get('summaryText') === copy['edpoprec:summaryText']);
+                });
+            });
+
             it('indicate digitization entries with a dedicated boolean attribute', () => {
                 var entry1 = content.first();
                 assert(!entry1.get('digitization'));
