@@ -103,6 +103,10 @@ export var Record = JsonLdModel.extend({
         this.fetch({
             headers: {
                 'Force-Reload': 'true'
+            },
+            error: (collection, response, options) => {
+                console.log("Oh...", response);
+                alert("Refreshing failed");
             }
         });
     },

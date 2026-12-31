@@ -42,7 +42,7 @@ export var RecordListManagingView = CompositeView.extend({
             .render().on('addRecords', this.submitToCollections, this);
         this.removeButton = new RemoveFromCollectionView({
             collection: vreChannel.request('allcollections'),
-        }).on('removeRecords', this.removeFromCollection, this);
+        }).on('removeRecords', this.removeFromCollection, this).on('copyRecord', this.copyRecord, this);
         this.recordListView = new RecordListView({
             collection: this.collection,
             recordClass: this.recordClass,
@@ -86,6 +86,14 @@ export var RecordListManagingView = CompositeView.extend({
             records: _.map(selection, 'id'),
             collection: this.model.get('uri'),
         }).then(this.purgeRemoved.bind(this, selection));
+    },
+
+    copyRecord: function() {
+        var selection = this.recordListView.currentSelection();
+        if (selection.length !== 1) {
+            alert("Kan niet!");
+        }
+        this.removeButton.submitFormCopyRecord(selection[0].id);
     },
 
     purgeRemoved: function(records) {

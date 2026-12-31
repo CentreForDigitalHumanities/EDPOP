@@ -26,6 +26,7 @@ class RecordView(RDFView):
     json_ld_context = JSON_LD_CONTEXT
 
     def get_graph(self, request: views.Request, **kwargs) -> Graph:
+        print("Getting record")
         force_reload = request.headers.get("Force-Reload") == "true"
         reader = kwargs.get("reader")
         record_id = kwargs.get("record")

@@ -21,7 +21,7 @@ from collect.blank_record import create_blank_record
 from triplestore.constants import EDPOPCOL, EDPOPREC, AS
 from triplestore.utils import sparql_multivalues
 from projects.api import user_projects
-from catalogs.triplestore import RECORDS_GRAPH_IDENTIFIER, save_to_triplestore
+from catalogs.triplestore import RECORDS_GRAPH_IDENTIFIER, save_to_triplestore, get_single_record
 from collect.rdf_models import EDPOPCollection
 from collect.utils import collection_exists, collection_graph, collection_uri
 from collect.serializers import CollectionSerializer, check_user_project_authorization
@@ -258,3 +258,43 @@ class BlankRecordView(RDFView):
             raise APIException("Adding blank record failed")
 
         return record_graph
+
+
+class CopyRecordView(RDFView):
+    parser_classes = (JSONParser,)
+    renderer_classes = (JsonLdRenderer, TurtleRenderer)
+    json_ld_context = {
+        'rdfs': str(RDFS),
+        'edpoprec': str(EDPOPREC),
+    }
+
+    def post(self, request, **kwargs):
+        return Response(self.get_graph(request))
+
+    def get_graph(self, request, **kwargs) -> Graph:
+        try:
+            collection = request.data['collection']
+        except KeyError:
+            raise ParseError("No collection selected!")
+        try:
+            record_uri = request.data['record_uri']
+        except KeyError:
+            raise ParseError("No record URI selected!")
+
+        record_uriref = URIRef(record_uri)
+        record_graph = get_single_record(record_uriref)
+        if not (record_uriref, None, None) in record_graph:
+            raise APIException("Source record does not exist in triplestore.")
+
+        # Get a new record IRI and change the origin reader
+
+
+        raise APIException("Copying not yet implemented :D")
+        #save_to_triplestore(record_graph, [URIRef(record.iri)])
+        #collection_uri = URIRef(collection)
+        #collection_obj = EDPOPCollection(collection_graph(collection_uri), collection_uri)
+        #record_counter = collection_obj.add_records([record.iri])
+        #if record_counter != 1:
+        #    raise APIException("Adding blank record failed")
+
+        #return record_graph

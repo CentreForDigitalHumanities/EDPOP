@@ -48,8 +48,8 @@ module.exports = function(config) {
         plugins: [
             require('@rollup/plugin-commonjs')(),
             require('rollup-plugin-node-polyfills')(),
-            require('rollup-plugin-wontache')({precompile: true}),
             require('rollup-plugin-glob-import')({format: 'import'}),
+            require('rollup-plugin-wontache')(),//{precompile: true}),
             require('@rollup/plugin-json')(),
             require('@rollup/plugin-node-resolve').default({
                 preferBuiltins: true,
@@ -119,8 +119,9 @@ module.exports = function(config) {
 
   };
 
-  if (process.env.CI) {
+  if (process.env.CI || true) {
     configuration.browsers = ['ChromeHeadless'];
+    configuration.autoWatch = false;
     configuration.singleRun = true;
   }
 
